@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->text('description')->nullable();
+            $table->string('location');
+            $table->date('event_date');
+            $table->unsignedInteger('seats');
+            $table->foreignId('category_id')->constrained()->restrictOnDelete();
             $table->timestamps();
         });
     }
