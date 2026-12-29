@@ -2,56 +2,70 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreCategoryRequest;
+use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
-use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * List all categories with their number of events.
      */
     public function index()
     {
-        return view('categories.index');
+        $categories = Category::withCount('events')->orderBy('name')->get();
+
+        return view('categories.index', ['categories' => $categories]);
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the empty form for a new category.
      */
     public function create()
     {
-        //
+        return view('categories.create', ['category' => new Category]);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Save a new category.
      */
-    public function store(Request $request)
+    public function store(StoreCategoryRequest $request)
     {
-        //
+        Category::create($request->validated());
+
+        return redirect()->route('categories.index')->with('success', 'Category added.');
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the rename form.
      */
     public function edit(Category $category)
     {
-        //
+        return view('categories.edit', ['category' => $category]);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Save the new name.
      */
-    public function update(Request $request, Category $category)
+    public function update(UpdateCategoryRequest $request, Category $category)
     {
-        //
+        $category->update($request->validated());
+
+        return redirect()->route('categories.index')->with('success', 'Category updated.');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete a category, but only if it has no events.
      */
     public function destroy(Category $category)
     {
-        //
+        if ($category->events()->exists()) {
+            return redirect()->route('categories.index')
+                ->with('error', 'This category has events, so it cannot be deleted.');
+        }
+
+        $category->delete();
+
+        return redirect()->route('categories.index')->with('success', 'Category deleted.');
     }
 }
