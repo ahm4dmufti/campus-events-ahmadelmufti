@@ -7,6 +7,19 @@
 
     <p><a class="button" href="{{ route('events.create') }}">New event</a></p>
 
+    <form class="filter" action="{{ route('events.index') }}" method="GET">
+        <label for="category_id">Category</label>
+        <select id="category_id" name="category_id">
+            <option value="">All categories</option>
+            @foreach ($categories as $category)
+                <option value="{{ $category->id }}" @selected($categoryId === $category->id)>
+                    {{ $category->name }}
+                </option>
+            @endforeach
+        </select>
+        <button type="submit" class="button">Filter</button>
+    </form>
+
     @if ($events->isEmpty())
         <p>No events yet.</p>
     @else

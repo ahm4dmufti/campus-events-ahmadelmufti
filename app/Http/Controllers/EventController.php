@@ -6,17 +6,28 @@ use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
 use App\Models\Category;
 use App\Models\Event;
+use Illuminate\Http\Request;
 
 class EventController extends Controller
 {
     /**
-     * List all events, nearest date first.
+     * List events, nearest date first, optionally for one category.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $events = Event::with('category')->orderBy('event_date')->get();
+        // 0 when no category was chosen
+        $categoryId = $request->integer('category_id');
 
-        return view('events.index', ['events' => $events]);
+        $events = Event::with('category')
+            ->when($categoryId, fn ($query) => $query->where('category_id', $categoryId))
+            ->orderBy('event_date')
+            ->get();
+
+        return view('events.index', [
+            'events' => $events,
+            'categories' => Category::orderBy('name')->get(),
+            'categoryId' => $categoryId,
+        ]);
     }
 
     /**

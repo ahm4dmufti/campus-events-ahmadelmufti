@@ -140,3 +140,20 @@ textarea {
 .button-danger {
     background: #b91c1c;
 }
+
+/* Category filter above the events list */
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.filter label {
+    margin: 0;
+}
+
+.filter select {
+    width: auto;
+}
