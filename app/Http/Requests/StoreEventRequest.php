@@ -2,28 +2,40 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreEventRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * There is no login, so everyone is allowed to submit.
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * Rules for adding a new event.
      */
     public function rules(): array
     {
         return [
-            //
+            'title' => ['required', 'string', 'max:100'],
+            'description' => ['nullable', 'string'],
+            'location' => ['required', 'string', 'max:100'],
+            'event_date' => ['required', 'date', 'after_or_equal:today'],
+            'seats' => ['required', 'integer', 'min:1'],
+            'category_id' => ['required', 'exists:categories,id'],
+        ];
+    }
+
+    /**
+     * Friendlier field names for the error messages.
+     */
+    public function attributes(): array
+    {
+        return [
+            'category_id' => 'category',
         ];
     }
 }

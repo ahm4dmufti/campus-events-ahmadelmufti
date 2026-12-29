@@ -2,64 +2,80 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreEventRequest;
+use App\Http\Requests\UpdateEventRequest;
+use App\Models\Category;
 use App\Models\Event;
-use Illuminate\Http\Request;
 
 class EventController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * List all events, nearest date first.
      */
     public function index()
     {
-        return view('events.index');
+        $events = Event::with('category')->orderBy('event_date')->get();
+
+        return view('events.index', ['events' => $events]);
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the empty form for a new event.
      */
     public function create()
     {
-        //
+        return view('events.create', [
+            'event' => new Event,
+            'categories' => Category::orderBy('name')->get(),
+        ]);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Save a new event.
      */
-    public function store(Request $request)
+    public function store(StoreEventRequest $request)
     {
-        //
+        Event::create($request->validated());
+
+        return redirect()->route('events.index')->with('success', 'Event added.');
     }
 
     /**
-     * Display the specified resource.
+     * Show one event.
      */
     public function show(Event $event)
     {
-        //
+        return view('events.show', ['event' => $event]);
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form filled with an event's data.
      */
     public function edit(Event $event)
     {
-        //
+        return view('events.edit', [
+            'event' => $event,
+            'categories' => Category::orderBy('name')->get(),
+        ]);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Save the changes to an event.
      */
-    public function update(Request $request, Event $event)
+    public function update(UpdateEventRequest $request, Event $event)
     {
-        //
+        $event->update($request->validated());
+
+        return redirect()->route('events.index')->with('success', 'Event updated.');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete an event.
      */
     public function destroy(Event $event)
     {
-        //
+        $event->delete();
+
+        return redirect()->route('events.index')->with('success', 'Event deleted.');
     }
 }

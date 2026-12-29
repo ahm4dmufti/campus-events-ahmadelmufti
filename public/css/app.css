@@ -129,3 +129,14 @@ textarea {
 .description {
     white-space: pre-line;
 }
+
+/* View, Edit and Delete side by side */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.button-danger {
+    background: #b91c1c;
+}
