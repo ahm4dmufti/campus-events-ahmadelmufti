@@ -26,5 +26,9 @@
 
         @yield('content')
     </main>
+
+    <footer class="container signature">
+        Made by <span>Ahmad Ibrahim El Mufti</span>
+    </footer>
 </body>
 </html>
