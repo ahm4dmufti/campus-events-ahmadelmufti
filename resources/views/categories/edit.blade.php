@@ -3,9 +3,11 @@
 @section('title', 'Rename category')
 
 @section('content')
-    <h1>Rename category</h1>
+    <div class="page-header">
+        <h1>Rename category</h1>
+    </div>
 
-    <form action="{{ route('categories.update', $category) }}" method="POST" novalidate>
+    <form action="{{ route('categories.update', $category) }}" method="POST" class="card narrow" novalidate>
         @csrf
         @method('PUT')
 

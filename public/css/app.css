@@ -1,6 +1,13 @@
-/* The main colour is set once here. Change it to restyle the whole site. */
+/* Colours are set once here. Change --main to restyle the whole site. */
 :root {
-    --main: #1d4ed8;
+    --main: #23408e;
+    --main-soft: #e8ecf8;
+    --danger: #b42318;
+    --text: #1c2333;
+    --muted: #5d667a;
+    --line: #dde1ea;
+    --card: #ffffff;
+    --page: #f5f6fa;
 }
 
 * {
@@ -9,20 +16,27 @@
 
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
-    color: #1f2937;
-    background: #f3f4f6;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--page);
 }
 
-.container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 16px;
+h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    line-height: 1.2;
 }
 
 a {
     color: var(--main);
+}
+
+.container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 20px;
 }
 
 /* Menu bar */
@@ -34,111 +48,260 @@ a {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 20px;
-}
-
-.menu a {
-    color: white;
+    gap: 8px;
 }
 
 .site-name {
     margin-right: auto;
     color: white;
-    font-weight: bold;
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+}
+
+.menu a {
+    padding: 6px 14px;
+    border-radius: 999px;
+    color: white;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* The page you are on */
+.menu a.active {
+    background: white;
+    color: var(--main);
+    font-weight: 600;
+}
+
+/* Title on the left, main button on the right */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0 20px;
 }
 
 /* Flash messages */
 .flash {
-    padding: 12px;
+    padding: 12px 16px;
+    border-left: 4px solid;
     border-radius: 6px;
 }
 
 .flash-success {
-    background: #dcfce7;
-    color: #166534;
+    background: #e7f6ec;
+    color: #14532d;
 }
 
 .flash-error {
-    background: #fee2e2;
-    color: #991b1b;
+    background: #fdecea;
+    color: #8a1c13;
 }
 
-/* Tables: the wrapper lets a wide table scroll sideways on a phone */
+/* Cards: the table, the forms and the event page */
+.card {
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.narrow {
+    max-width: 640px;
+}
+
+/* Tables */
 .table-wrap {
     overflow-x: auto;
+    padding: 0;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
 }
 
 th,
 td {
-    padding: 10px;
+    padding: 12px 16px;
     text-align: left;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: #fafbfd;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:hover {
+    background: #f8f9fd;
+}
+
+.title-link {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.title-link:hover {
+    color: var(--main);
+    text-decoration: underline;
+}
+
+/* Calendar tile: month on top, big day, small year */
+.date {
+    display: inline-block;
+    min-width: 60px;
+    overflow: hidden;
+    text-align: center;
+    line-height: 1.2;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+}
+
+.date span,
+.date strong,
+.date small {
+    display: block;
+}
+
+.date span {
+    padding: 2px;
+    background: var(--main);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.date strong {
+    padding-top: 2px;
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+}
+
+.date small {
+    padding-bottom: 3px;
+    color: var(--muted);
+    font-size: 0.7rem;
 }
 
 /* Category label */
 .label {
     display: inline-block;
-    padding: 2px 10px;
-    border: 1px solid var(--main);
-    border-radius: 12px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--main-soft);
     color: var(--main);
     font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 8px 18px;
+    font: inherit;
+    font-weight: 600;
+    color: white;
+    background: var(--main);
+    border: 1px solid var(--main);
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    filter: brightness(1.15);
+}
+
+.button-light {
+    color: var(--main);
+    background: white;
+    border-color: var(--line);
+}
+
+.button-light:hover {
+    filter: none;
+    border-color: var(--main);
+}
+
+.button-danger {
+    color: var(--danger);
+    background: white;
+    border-color: #f1c4c0;
+}
+
+.button-danger:hover {
+    filter: none;
+    color: white;
+    background: var(--danger);
+}
+
+.small {
+    padding: 4px 12px;
+    font-size: 0.875rem;
+}
+
+/* View, Edit and Delete side by side */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.actions form {
+    margin: 0;
 }
 
 /* Forms */
 label {
     display: block;
-    margin-top: 12px;
-    font-weight: bold;
+    margin-top: 16px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+label:first-of-type {
+    margin-top: 0;
 }
 
 input,
 select,
 textarea {
     width: 100%;
-    padding: 8px;
+    padding: 10px 12px;
     font: inherit;
-    border: 1px solid #9ca3af;
-    border-radius: 6px;
+    background: white;
+    border: 1px solid #b9c0cf;
+    border-radius: 8px;
+}
+
+/* A clear outline for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f2a900;
+    outline-offset: 2px;
 }
 
 .error {
     margin: 4px 0 0;
-    color: #b91c1c;
-}
-
-.button {
-    display: inline-block;
-    padding: 8px 16px;
-    font: inherit;
-    color: white;
-    background: var(--main);
-    border: 0;
-    border-radius: 6px;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-/* Longer descriptions keep their line breaks */
-.description {
-    white-space: pre-line;
-}
-
-/* View, Edit and Delete side by side */
-.actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.button-danger {
-    background: #b91c1c;
+    color: var(--danger);
+    font-size: 0.9rem;
 }
 
 /* Category filter above the events list */
@@ -146,7 +309,7 @@ textarea {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 16px;
 }
 
@@ -156,4 +319,65 @@ textarea {
 
 .filter select {
     width: auto;
+}
+
+/* One event's page */
+article h1 {
+    margin-top: 12px;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 24px;
+    margin: 20px 0;
+}
+
+.facts dt {
+    color: var(--muted);
+}
+
+.facts dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Longer descriptions keep their line breaks */
+.description {
+    white-space: pre-line;
+}
+
+/* Phones: each table row becomes its own block */
+@media (max-width: 700px) {
+    /* The site name gets its own line, with the links under it */
+    .site-name {
+        width: 100%;
+    }
+
+    thead {
+        display: none;
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+    }
+
+    tr {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    td {
+        padding: 4px 16px;
+        border-bottom: 0;
+    }
+
+    /* Show the column name, since the header row is hidden */
+    td[data-label]::before {
+        content: attr(data-label) ": ";
+        color: var(--muted);
+    }
 }

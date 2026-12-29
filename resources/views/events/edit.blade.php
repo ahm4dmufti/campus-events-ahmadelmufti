@@ -3,9 +3,11 @@
 @section('title', 'Edit event')
 
 @section('content')
-    <h1>Edit event</h1>
+    <div class="page-header">
+        <h1>Edit event</h1>
+    </div>
 
-    <form action="{{ route('events.update', $event) }}" method="POST" novalidate>
+    <form action="{{ route('events.update', $event) }}" method="POST" class="card narrow" novalidate>
         @csrf
         @method('PUT')
 

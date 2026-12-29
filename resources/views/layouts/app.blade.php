@@ -10,8 +10,8 @@
     <nav class="menu">
         <div class="container">
             <span class="site-name">LIMU Campus Events</span>
-            <a href="{{ route('events.index') }}">Events</a>
-            <a href="{{ route('categories.index') }}">Categories</a>
+            <a href="{{ route('events.index') }}" @class(['active' => request()->routeIs('events.*')])>Events</a>
+            <a href="{{ route('categories.index') }}" @class(['active' => request()->routeIs('categories.*')])>Categories</a>
         </div>
     </nav>
 

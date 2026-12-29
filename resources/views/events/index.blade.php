@@ -3,9 +3,10 @@
 @section('title', 'Events')
 
 @section('content')
-    <h1>Events</h1>
-
-    <p><a class="button" href="{{ route('events.create') }}">New event</a></p>
+    <div class="page-header">
+        <h1>Events</h1>
+        <a class="button" href="{{ route('events.create') }}">New event</a>
+    </div>
 
     <form class="filter" action="{{ route('events.index') }}" method="GET">
         <label for="category_id">Category</label>
@@ -17,19 +18,19 @@
                 </option>
             @endforeach
         </select>
-        <button type="submit" class="button">Filter</button>
+        <button type="submit" class="button button-light">Filter</button>
     </form>
 
     @if ($events->isEmpty())
-        <p>No events yet.</p>
+        <p class="card">No events yet.</p>
     @else
-        <div class="table-wrap">
+        <div class="card table-wrap">
             <table>
                 <thead>
                     <tr>
+                        <th>Date</th>
                         <th>Title</th>
                         <th>Category</th>
-                        <th>Date</th>
                         <th>Location</th>
                         <th>Seats</th>
                         <th>Actions</th>
@@ -38,19 +39,25 @@
                 <tbody>
                     @foreach ($events as $event)
                         <tr>
-                            <td>{{ $event->title }}</td>
+                            <td>
+                                <time class="date" datetime="{{ $event->event_date->format('Y-m-d') }}">
+                                    <span>{{ $event->event_date->format('M') }}</span>
+                                    <strong>{{ $event->event_date->format('d') }}</strong>
+                                    <small>{{ $event->event_date->format('Y') }}</small>
+                                </time>
+                            </td>
+                            <td><a class="title-link" href="{{ route('events.show', $event) }}">{{ $event->title }}</a></td>
                             <td><span class="label">{{ $event->category->name }}</span></td>
-                            <td>{{ $event->event_date->format('d M Y') }}</td>
-                            <td>{{ $event->location }}</td>
-                            <td>{{ $event->seats }}</td>
+                            <td data-label="Location">{{ $event->location }}</td>
+                            <td data-label="Seats">{{ $event->seats }}</td>
                             <td>
                                 <div class="actions">
-                                    <a href="{{ route('events.show', $event) }}">View</a>
-                                    <a href="{{ route('events.edit', $event) }}">Edit</a>
+                                    <a class="button button-light small" href="{{ route('events.show', $event) }}">View</a>
+                                    <a class="button button-light small" href="{{ route('events.edit', $event) }}">Edit</a>
                                     <form action="{{ route('events.destroy', $event) }}" method="POST" novalidate onsubmit="return confirm('Are you sure?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="button button-danger">Delete</button>
+                                        <button type="submit" class="button button-danger small">Delete</button>
                                     </form>
                                 </div>
                             </td>

@@ -3,9 +3,11 @@
 @section('title', 'New event')
 
 @section('content')
-    <h1>New event</h1>
+    <div class="page-header">
+        <h1>New event</h1>
+    </div>
 
-    <form action="{{ route('events.store') }}" method="POST" novalidate>
+    <form action="{{ route('events.store') }}" method="POST" class="card narrow" novalidate>
         @csrf
 
         @include('events._form')

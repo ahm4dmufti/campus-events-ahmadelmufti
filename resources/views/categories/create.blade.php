@@ -3,9 +3,11 @@
 @section('title', 'New category')
 
 @section('content')
-    <h1>New category</h1>
+    <div class="page-header">
+        <h1>New category</h1>
+    </div>
 
-    <form action="{{ route('categories.store') }}" method="POST" novalidate>
+    <form action="{{ route('categories.store') }}" method="POST" class="card narrow" novalidate>
         @csrf
 
         @include('categories._form')
